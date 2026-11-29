@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { dancingScript } from "@/styles/fonts";
+import { ArrowUpRight } from "lucide-react";
 
 /**
  * Full-viewport hero section introducing Harsh Raolji with CSS-only link interaction.
@@ -14,15 +14,11 @@ export function Hero() {
           <span
             className={cn(
               dancingScript.className,
-              "text-2xl font-bold text-primary"
+              "text-2xl font-bold text-primary",
             )}
           >
             Harsh Raolji
           </span>
-        </p>
-
-        <p className="mt-3 font-mono text-small uppercase tracking-[0.14em] text-text-secondary">
-          SOFTWARE DEVELOPER · INDIA
         </p>
 
         <h1 className="mt-4 font-sans text-display font-bold leading-[1.1] tracking-tight text-balance text-text-primary">
