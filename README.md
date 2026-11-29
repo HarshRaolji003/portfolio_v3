@@ -9,7 +9,7 @@ Personal portfolio for **Harsh Raolji** (Software Developer) — building produc
 - **About** (`features/about`): Two-column editorial bio with a sticky heading on desktop.
 - **Skills** (`features/skills`): Categorized tech stack (`Languages`, `Frontend`, `Backend & DB`, `AI / LLM`, `Tools & DevOps`) driven by typed data in `features/skills/data.ts`.
 - **Contact & Footer** (`features/contact`, `shared/components/Footer.tsx`): Statement heading, `mailto:` link, contact form card with validation and honeypot (`TODO: wire submission backend`), social links (GitHub, LinkedIn, GitLab), and a dynamic copyright footer.
-- **Custom 404 Page** (`app/not-found.tsx`, `features/not-found`): Branded not-found page with Motion route-trace animation and `noindex` metadata.
+- **Custom 404 Page** (`app/not-found.tsx`, `features/not-found`): Branded not-found page with `noindex` metadata.
 - **Upcoming (`TODO`)**: `Work` / Projects section (`#work`) and Blog.
 
 ## Tech Stack
@@ -18,7 +18,7 @@ Personal portfolio for **Harsh Raolji** (Software Developer) — building produc
 - **UI & Components:** React 19.3.0, Tailwind CSS 4.3.3 (`@tailwindcss/turbopack`), shadcn/ui (`@base-ui/react`, `base-nova` style)
 - **Fonts:** Inter, JetBrains Mono, and Dancing Script (`next/font/google`)
 - **Icons:** `lucide-react` (plus inline SVG brand icons in `features/contact/components/SocialIcons.tsx`)
-- **Animation:** Motion 14 (`motion/react`)
+- **Animation:** GSAP 3 (`gsap`)
 - **Language:** TypeScript 5
 - **Linting:** ESLint 9 (`eslint-config-next`)
 
