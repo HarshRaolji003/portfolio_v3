@@ -5,7 +5,7 @@ Personal portfolio for **Harsh Raolji** (Software Developer) — building produc
 ## Features
 
 - **Header & Navigation** (`features/header`): Sticky header with `HR` mark, scroll-synced active section links (`Work`, `About`, `Skills`, `Contact`), and a mobile `Sheet` navigation drawer.
-- **Hero** (`features/hero`): Intro line, role eyebrow, display headline, and resume link (`TODO: add public/resume.pdf`).
+- **Hero** (`features/hero`): Intro line, GSAP-typed name/role (`Harsh Raolji` / `Software Developer`), display headline, and resume link (`RESUME_URL` env var, falling back to `/resume.pdf`).
 - **About** (`features/about`): Two-column editorial bio with a sticky heading on desktop.
 - **Skills** (`features/skills`): Categorized tech stack (`Languages`, `Frontend`, `Backend & DB`, `AI / LLM`, `Tools & DevOps`) driven by typed data in `features/skills/data.ts`.
 - **Contact & Footer** (`features/contact`, `shared/components/Footer.tsx`): Statement heading, `mailto:` link, contact form card with validation and honeypot (`TODO: wire submission backend`), social links (GitHub, LinkedIn, GitLab), and a dynamic copyright footer.
@@ -61,7 +61,7 @@ npm install
 
 ### 2. Environment setup
 
-Copy `.env.example` to `.env.local` and fill in the required values (`TODO: Add .env.example once external services are configured`):
+Copy `.env.example` to `.env.local` (or `.env`) and fill in `RESUME_URL`:
 
 ```bash
 cp .env.example .env.local
