@@ -1,245 +1,223 @@
 "use client";
 
-import { useState, useRef, type FormEvent } from "react";
-import { CONTACT_EMAIL } from "../data";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Send } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { toast } from "@/components/ui/toast";
+import { submitContact } from "../api/submitContact";
+import {
+  CONTACT_LIMITS,
+  contactSchema,
+  type ContactFormState,
+  type ContactInput,
+} from "../schema";
 
-interface FormErrors {
-  name?: string;
-  email?: string;
-  message?: string;
-}
-
-type SubmitStatus = "idle" | "pending" | "success" | "error";
+const INITIAL_CONTACT_FORM_STATE: ContactFormState = {
+  status: "idle",
+  errors: {},
+  values: { name: "", email: "", message: "" },
+};
 
 /**
- * Contact form card with client-side validation, honeypot spam protection,
- * and accessible error/success states.
- *
- * TODO: Wire up actual form submission (Resend, Web3Forms, or other service).
- * Currently logs to console and shows a success state.
+ * Contact form card using react-hook-form + Zod client validation,
+ * backed by a Next.js server action with honeypot spam protection.
  */
 export function ContactForm() {
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<SubmitStatus>("idle");
-  const formRef = useRef<HTMLFormElement>(null);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactInput>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+      website: "",
+    },
+  });
 
-  function validate(form: FormData): FormErrors {
-    const errs: FormErrors = {};
+  async function onSubmit(data: ContactInput) {
 
-    const name = (form.get("name") as string).trim();
-    if (!name) errs.name = "Name is required.";
+    const formData = new FormData();
+    formData.set("name", data.name);
+    formData.set("email", data.email);
+    formData.set("message", data.message);
+    formData.set("website", data.website ?? "");
 
-    const email = (form.get("email") as string).trim();
-    if (!email) {
-      errs.email = "Email is required.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errs.email = "Please enter a valid email address.";
-    }
+    const result = await submitContact(INITIAL_CONTACT_FORM_STATE, formData);
 
-    const message = (form.get("message") as string).trim();
-    if (!message) {
-      errs.message = "Message is required.";
-    } else if (message.length > 2000) {
-      errs.message = "Message must be under 2,000 characters.";
-    }
-
-    return errs;
-  }
-
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-
-    // Honeypot check — silently ignore bot submissions
-    if (form.get("_gotcha")) {
-      setStatus("success");
+    if (result.status === "success") {
+      reset();
+      toast.add({
+        title: "Message sent",
+        description: result.message,
+        type: "success",
+      });
       return;
     }
 
-    const errs = validate(form);
-    setErrors(errs);
-    if (Object.keys(errs).length > 0) return;
-
-    setStatus("pending");
-
-    try {
-      // TODO: Replace with actual form submission logic.
-      // For now, simulate a short delay and succeed.
-      await new Promise((resolve) => setTimeout(resolve, 800));
-
-      console.log("Contact form submitted:", {
-        name: form.get("name"),
-        email: form.get("email"),
-        message: form.get("message"),
-      });
-
-      setStatus("success");
-      formRef.current?.reset();
-      setErrors({});
-    } catch {
-      setStatus("error");
+    if (result.errors.name) {
+      setError("name", { type: "server", message: result.errors.name });
+    }
+    if (result.errors.email) {
+      setError("email", { type: "server", message: result.errors.email });
+    }
+    if (result.errors.message) {
+      setError("message", { type: "server", message: result.errors.message });
+    }
+    if (result.message) {
+      setError("message", { type: "server", message: result.message });
     }
   }
 
-  const isPending = status === "pending";
-
   return (
     <div className="rounded-lg border border-border-subtle bg-surface-elevated p-6 shadow-soft md:p-8">
-      {status === "success" ? (
-        <div aria-live="polite" className="py-4 text-center">
-          <p className="font-sans text-body-lg font-semibold text-text-primary">
-            Message sent!
-          </p>
-          <p className="mt-2 font-sans text-base text-text-secondary">
-            Thanks for reaching out. I&apos;ll get back to you soon.
-          </p>
-          <button
-            type="button"
-            onClick={() => setStatus("idle")}
-            className="mt-4 rounded-sm px-4 py-2 font-sans text-sm font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          >
-            Send another message
-          </button>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        {/* Honeypot — hidden from humans */}
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="contact-website">
+            Website
+            <input
+              id="contact-website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              {...register("website")}
+            />
+          </label>
         </div>
-      ) : (
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          noValidate
-          className="flex flex-col gap-5"
-        >
-          {/* Honeypot — hidden from humans */}
-          <div className="sr-only" aria-hidden="true">
-            <label htmlFor="contact-gotcha">
-              Do not fill this field
-              <input
-                id="contact-gotcha"
-                name="_gotcha"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-              />
-            </label>
-          </div>
 
-          {/* Name */}
-          <div className="flex flex-col gap-1.5">
-            <label
+        <FieldGroup className="gap-5">
+          
+          <Field
+            className="gap-1.5"
+            data-invalid={errors.name ? "true" : undefined}
+          >
+            <FieldLabel
               htmlFor="contact-name"
-              className="font-sans text-sm font-medium text-text-primary"
+              className="gap-1 text-text-primary"
             >
               Name
-            </label>
-            <input
+              <span aria-hidden="true" className="text-destructive">
+                *
+              </span>
+            </FieldLabel>
+            <Input
               id="contact-name"
-              name="name"
               type="text"
               required
               aria-invalid={errors.name ? "true" : undefined}
               aria-describedby={errors.name ? "contact-name-error" : undefined}
-              className="w-full rounded-md border border-border-subtle bg-background px-3 py-2 font-sans text-base text-text-primary placeholder:text-text-muted focus:border-border-strong focus:outline-none focus:ring-2 focus:ring-ring/50"
               placeholder="Your name"
+              autoComplete="off"
+              className="h-10 rounded-md bg-background"
+              {...register("name")}
             />
             {errors.name && (
-              <p
+              <FieldError
                 id="contact-name-error"
-                role="alert"
-                className="text-small text-destructive"
+                className="text-small leading-snug"
               >
-                {errors.name}
-              </p>
+                {errors.name.message}
+              </FieldError>
             )}
-          </div>
+          </Field>
 
-          {/* Email */}
-          <div className="flex flex-col gap-1.5">
-            <label
+          <Field
+            className="gap-1.5"
+            data-invalid={errors.email ? "true" : undefined}
+          >
+            <FieldLabel
               htmlFor="contact-email"
-              className="font-sans text-sm font-medium text-text-primary"
+              className="gap-1 text-text-primary"
             >
               Email
-            </label>
-            <input
+              <span aria-hidden="true" className="text-destructive">
+                *
+              </span>
+            </FieldLabel>
+            <Input
               id="contact-email"
-              name="email"
               type="email"
               required
               aria-invalid={errors.email ? "true" : undefined}
               aria-describedby={
                 errors.email ? "contact-email-error" : undefined
               }
-              className="w-full rounded-md border border-border-subtle bg-background px-3 py-2 font-sans text-base text-text-primary placeholder:text-text-muted focus:border-border-strong focus:outline-none focus:ring-2 focus:ring-ring/50"
               placeholder="you@example.com"
+              autoComplete="off"
+              className="h-10 rounded-md bg-background"
+              {...register("email")}
             />
             {errors.email && (
-              <p
+              <FieldError
                 id="contact-email-error"
-                role="alert"
-                className="text-small text-destructive"
+                className="text-small leading-snug"
               >
-                {errors.email}
-              </p>
+                {errors.email.message}
+              </FieldError>
             )}
-          </div>
+          </Field>
 
-          {/* Message */}
-          <div className="flex flex-col gap-1.5">
-            <label
+          <Field
+            className="gap-1.5"
+            data-invalid={errors.message ? "true" : undefined}
+          >
+            <FieldLabel
               htmlFor="contact-message"
-              className="font-sans text-sm font-medium text-text-primary"
+              className="gap-1 text-text-primary"
             >
               Message
-            </label>
-            <textarea
+              <span aria-hidden="true" className="text-destructive">
+                *
+              </span>
+            </FieldLabel>
+            <Textarea
               id="contact-message"
-              name="message"
               required
-              maxLength={2000}
+              maxLength={CONTACT_LIMITS.MESSAGE_MAX}
               rows={5}
               aria-invalid={errors.message ? "true" : undefined}
               aria-describedby={
                 errors.message ? "contact-message-error" : undefined
               }
-              className="w-full resize-y rounded-md border border-border-subtle bg-background px-3 py-2 font-sans text-base text-text-primary placeholder:text-text-muted focus:border-border-strong focus:outline-none focus:ring-2 focus:ring-ring/50"
               placeholder="Tell me about the project or role…"
+              className="min-h-32 resize-y rounded-md bg-background"
+              {...register("message")}
             />
             {errors.message && (
-              <p
+              <FieldError
                 id="contact-message-error"
-                role="alert"
-                className="text-small text-destructive"
+                className="text-small leading-snug"
               >
-                {errors.message}
-              </p>
+                {errors.message.message}
+              </FieldError>
             )}
-          </div>
+          </Field>
 
-          {/* Submit */}
-          <button
+          <Button
             type="submit"
-            disabled={isPending}
-            className="inline-flex items-center justify-center rounded-sm bg-primary px-6 py-2.5 font-sans text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:opacity-50"
+            disabled={isSubmitting}
+            className="min-h-11 w-full rounded-md px-6 text-base"
           >
-            {isPending ? "Sending…" : "Send message"}
-          </button>
-
-          {/* Error status */}
-          {status === "error" && (
-            <div aria-live="polite" className="text-small text-destructive">
-              <p>
-                Something went wrong. Please try again or email me directly at{" "}
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="underline underline-offset-2"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-                .
-              </p>
-            </div>
-          )}
-        </form>
-      )}
+            <Send aria-hidden="true" data-icon="inline-start" />
+            <span>{isSubmitting ? "Sending…" : "Send message"}</span>
+          </Button>
+        </FieldGroup>
+      </form>
     </div>
   );
 }
