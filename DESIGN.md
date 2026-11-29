@@ -82,8 +82,9 @@ Prefer borders plus soft shadow over heavy shadows.
 
 - Build on shadcn/ui (`components/ui/`, `base-nova` / `@base-ui/react`); map its variables (`--background`, `--primary` to coral, `--accent` to `--surface-low`, `--border`, `--radius`) to the tokens above in `app/globals.css`.
 - Icons: `lucide-react` (configured in `components.json`).
-- Animation: `motion` (`motion/react`); prefer GPU-composited properties (`transform`, `opacity`) and respect reduced-motion preferences.
+- Animation: `gsap` (with `gsap.matchMedia()` for reduced-motion); prefer GPU-composited properties (`transform`, `opacity`) and respect reduced-motion preferences.
 - Buttons: `--radius-sm`. Primary is coral; secondary is outlined with `--border-strong`.
+- Header CTA ("Get in Touch"): pill exception (`rounded-full`) for the primary header action.
 - Cards: `--surface-elevated`, `--border-subtle`, `--radius-lg`, `--shadow-soft`, lifting to `--shadow-lift` on hover.
 - Code blocks and inset panels: `--surface-low` with `--font-mono`.
 - Tech stack tags and section indices: `--font-mono`, `--radius-sm`.

@@ -15,10 +15,9 @@ import {
 import { useActiveSection } from "../hooks/useActiveSection";
 
 const NAV_ITEMS = [
-  { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
   { label: "Skills", href: "/#skills" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Work", href: "/#work" },
 ] as const;
 
 const NAV_HREFS = NAV_ITEMS.map((item) => item.href);
@@ -62,6 +61,14 @@ export function HeaderNav() {
             </Link>
           );
         })}
+        <Button
+          variant="default"
+          nativeButton={false}
+          render={<Link href="/#contact" />}
+          className="h-9 rounded-full px-4 text-sm font-medium"
+        >
+          Get in Touch
+        </Button>
       </nav>
 
       <div className="md:hidden">
@@ -115,6 +122,16 @@ export function HeaderNav() {
                   </Link>
                 );
               })}
+              <Button
+                variant="default"
+                nativeButton={false}
+                render={
+                  <Link href="/#contact" onClick={() => setOpen(false)} />
+                }
+                className="mt-3 min-h-11 w-full rounded-full px-4 text-sm font-medium"
+              >
+                Get in Touch
+              </Button>
             </nav>
           </SheetContent>
         </Sheet>
