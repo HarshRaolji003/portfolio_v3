@@ -16,7 +16,7 @@ export function Contact() {
       <div className="mx-auto w-full max-w-(--container-max) px-5 md:px-8">
         {/* Eyebrow */}
         <p className="font-mono text-small uppercase tracking-[0.14em] text-text-secondary">
-          CONTACT
+          Get in touch
         </p>
 
         {/* Heading */}
