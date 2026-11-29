@@ -1,24 +1,15 @@
-import { cn } from "@/lib/utils";
-import { dancingScript } from "@/styles/fonts";
 import { ArrowUpRight } from "lucide-react";
+import { HeroTypedRole } from "./HeroTypedRole";
 
 /**
- * Full-viewport hero section introducing Harsh Raolji with CSS-only link interaction.
+ * Hero section introducing Harsh Raolji with GSAP-typed role and CSS-only link interaction.
  */
 export function Hero() {
   return (
     <section className="pt-12 pb-(--section-y) md:pt-20">
       <div className="mx-auto w-full max-w-(--container-max) px-5 md:px-8">
-        <p className="font-sans text-body-lg text-text-secondary">
-          Hi, I&apos;m{" "}
-          <span
-            className={cn(
-              dancingScript.className,
-              "text-2xl font-bold text-primary",
-            )}
-          >
-            Harsh Raolji
-          </span>
+        <p className="min-h-8 font-sans text-body-lg leading-8 text-text-secondary">
+          Hi, I&apos;m <HeroTypedRole />
         </p>
 
         <h1 className="mt-4 font-sans text-display font-bold leading-[1.1] tracking-tight text-balance text-text-primary">

@@ -27,11 +27,8 @@ export function Contact() {
           Tell me about the role and the part of the system that worries you.
         </h2>
 
-        {/* Two-column layout: form + body/social links */}
+        {/* Two-column layout: body/social links + form */}
         <div className="mt-10 grid grid-cols-1 gap-10 md:mt-12 md:grid-cols-5 md:gap-12">
-          <div className="md:col-span-3">
-            <ContactForm />
-          </div>
           <div className="flex flex-col gap-8 md:col-span-2">
             <p className="font-sans text-body-lg text-text-secondary">
               I&apos;m open to full-stack and AI-integrated product work. I read
@@ -45,6 +42,9 @@ export function Contact() {
               .
             </p>
             <SocialLinks />
+          </div>
+          <div className="md:col-span-3">
+            <ContactForm />
           </div>
         </div>
       </div>

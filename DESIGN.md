@@ -84,6 +84,7 @@ Prefer borders plus soft shadow over heavy shadows.
 - Icons: `lucide-react` (configured in `components.json`).
 - Animation: `gsap` (with `gsap.matchMedia()` for reduced-motion); prefer GPU-composited properties (`transform`, `opacity`) and respect reduced-motion preferences.
 - Buttons: `--radius-sm`. Primary is coral; secondary is outlined with `--border-strong`.
+- Header CTA ("Get in Touch"): pill exception (`rounded-full`) for the primary header action.
 - Cards: `--surface-elevated`, `--border-subtle`, `--radius-lg`, `--shadow-soft`, lifting to `--shadow-lift` on hover.
 - Code blocks and inset panels: `--surface-low` with `--font-mono`.
 - Tech stack tags and section indices: `--font-mono`, `--radius-sm`.
