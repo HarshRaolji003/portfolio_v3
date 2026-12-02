@@ -8,7 +8,7 @@ Personal portfolio for **Harsh Raolji** (Software Developer) — building produc
 - **Hero** (`features/hero`): Intro line, GSAP-typed name/role (`Harsh Raolji` / `Software Developer`), display headline, and resume link (`RESUME_URL` env var, falling back to `/resume.pdf`).
 - **About** (`features/about`): Two-column editorial bio with a sticky heading on desktop.
 - **Skills** (`features/skills`): Categorized tech stack (`Languages`, `Frontend`, `Backend & DB`, `AI / LLM`, `Tools & DevOps`) driven by typed data in `features/skills/data.ts`.
-- **Contact & Footer** (`features/contact`, `shared/components/Footer.tsx`): Statement heading, `mailto:` link, contact form card with validation and honeypot (`TODO: wire submission backend`), social links (GitHub, LinkedIn, GitLab), and a dynamic copyright footer.
+- **Contact & Footer** (`features/contact`, `shared/components/Footer.tsx`): Statement heading, `mailto:` link, contact form card with `react-hook-form` + Zod validation, honeypot spam protection, server-side email delivery via Resend (`features/contact/api/submitContact.ts`), toast feedback, social links (GitHub, LinkedIn, GitLab), and a dynamic copyright footer.
 - **Custom 404 Page** (`app/not-found.tsx`, `features/not-found`): Branded not-found page with `noindex` metadata.
 - **Upcoming (`TODO`)**: `Work` / Projects section (`#work`) and Blog.
 
@@ -18,7 +18,8 @@ Personal portfolio for **Harsh Raolji** (Software Developer) — building produc
 - **UI & Components:** React 19.3.0, Tailwind CSS 4.3.3 (`@tailwindcss/turbopack`), shadcn/ui (`@base-ui/react`, `base-nova` style)
 - **Fonts:** Inter, JetBrains Mono, and Dancing Script (`next/font/google`)
 - **Icons:** `lucide-react` (plus inline SVG brand icons in `features/contact/components/SocialIcons.tsx`)
-- **Animation:** GSAP 3 (`gsap`)
+- **Animation:** GSAP 3 (`gsap`, `@gsap/react`)
+- **Email & Forms:** Resend (`resend`), React Hook Form (`react-hook-form`), Zod (`zod`)
 - **Language:** TypeScript 5
 - **Linting:** ESLint 9 (`eslint-config-next`)
 
@@ -61,11 +62,14 @@ npm install
 
 ### 2. Environment setup
 
-Copy `.env.example` to `.env.local` (or `.env`) and fill in `RESUME_URL`:
+Copy `.env.example` to `.env.local` (or `.env`) and fill in the environment variables:
 
 ```bash
 cp .env.example .env.local
 ```
+
+- `RESUME_URL` — External URL to your hosted resume PDF (falls back to `/resume.pdf` if unset).
+- `RESEND_API_KEY` — Resend API key for sending contact form emails (server-side only). Emails are sent to `CONTACT_EMAIL` defined in `features/contact/data.ts` using `onboarding@resend.dev` as the sender address.
 
 ### 3. Run the development server
 
