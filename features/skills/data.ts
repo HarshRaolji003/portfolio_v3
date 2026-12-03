@@ -5,8 +5,8 @@ export interface SkillGroup {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    label: "Languages",
-    items: ["TypeScript", "JavaScript", "Python"],
+    label: "Programming Languages",
+    items: ["Go", "Python", "TypeScript", "JavaScript"],
   },
   {
     label: "Frontend",
@@ -20,32 +20,23 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    label: "Backend & DB",
-    items: [
-      "Node.js",
-      "Express.js",
-      "NestJS",
-      "PostgreSQL",
-      "Supabase",
-      "TypeORM",
-      "Prisma",
-      "Edge Functions",
-    ],
+    label: "Backend & APIs",
+    items: ["Node.js", "Express.js", "NestJS", "Supabase"],
+  },
+  {
+    label: "Databases & ORMs",
+    items: ["PostgreSQL", "TypeORM", "Prisma", "pgvector"],
   },
   {
     label: "AI / LLM",
-    items: ["GPT", "Claude", "Gemini", "Tool calling", "RAG", "pgvector"],
+    items: ["GPT", "Claude", "Gemini", "Tool calling", "RAG"],
   },
   {
-    label: "Tools & DevOps",
-    items: [
-      "Git",
-      "GitHub",
-      "GitLab",
-      "AWS",
-      "Docker",
-      "Postman",
-      "GitHub Actions",
-    ],
+    label: "Cloud & DevOps",
+    items: ["AWS", "Docker", "GitHub Actions"],
+  },
+  {
+    label: "Developer Tools",
+    items: ["Git", "GitHub", "GitLab", "Postman"],
   },
 ];

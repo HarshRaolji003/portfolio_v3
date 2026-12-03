@@ -5,7 +5,7 @@ import { HeroTypedRole } from "./HeroTypedRole";
  * Hero section introducing Harsh Raolji with GSAP-typed role and CSS-only link interaction.
  */
 export function Hero() {
-  const resumeHref = process.env.RESUME_URL || "/resume.pdf";
+  const resumeHref = process.env.RESUME_URL;
 
   return (
     <section className="pt-12 pb-(--section-y) md:pt-20">
@@ -14,15 +14,22 @@ export function Hero() {
           Hi, I&apos;m <HeroTypedRole />
         </p>
 
-        <h1 className="mt-4 font-sans text-display font-bold leading-[1.1] tracking-tight text-balance text-text-primary">
-          <span className="block">Curious by nature.</span>
+        <h1 className="mt-4 font-sans text-[clamp(1.85rem,4.4vw,3.5rem)] font-bold leading-[1.1] tracking-tight text-text-primary">
+          <span className="block">Engineer at heart, </span>
           <span className="block">
-            <span className="text-primary">Engineer</span> by mindset.
+            building <span className="text-primary">software</span> and
+          </span>
+          <span className="block md:whitespace-nowrap">
+            exploring how <span className="text-primary">systems</span> come
+            together.
           </span>
         </h1>
 
         <p className="mt-6 max-w-[60ch] font-sans text-body-lg text-pretty text-text-secondary">
-          Building products, designing systems, and exploring technology.
+          I enjoy building software with modern technologies and understanding
+          the systems behind it. I&apos;m particularly interested in backend
+          engineering, system design, cloud infrastructure, and exploring the
+          possibilities of AI.
         </p>
 
         <div className="mt-6">
