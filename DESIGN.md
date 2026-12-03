@@ -13,22 +13,22 @@ Visual rules for the portfolio. Source of truth for tokens: `app/globals.css`. I
 
 ### Brand
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--brand-cream`, `--background` | `#fcf2e5` | Page canvas |
-| `--brand-brown`, `--text-primary` | `#524646` | Headings, primary text, dark elements |
-| `--text-secondary` | `#6b5e5e` | Body copy, descriptions |
-| `--brand-warm-gray`, `--text-muted` | `#a8a492` | Muted labels, subtext |
-| `--brand-coral`, `--primary` | `#ec5b38` | Active states, primary CTA buttons, links, data-flow highlights |
+| Token                               | Value     | Use                                                             |
+| ----------------------------------- | --------- | --------------------------------------------------------------- |
+| `--brand-cream`, `--background`     | `#fcf2e5` | Page canvas                                                     |
+| `--brand-brown`, `--text-primary`   | `#524646` | Headings, primary text, dark elements                           |
+| `--text-secondary`                  | `#6b5e5e` | Body copy, descriptions                                         |
+| `--brand-warm-gray`, `--text-muted` | `#a8a492` | Muted labels, subtext                                           |
+| `--brand-coral`, `--primary`        | `#ec5b38` | Active states, primary CTA buttons, links, data-flow highlights |
 
 ### Surfaces and borders
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--surface-low`, `--accent` | `#f9efe0` | Inset blocks, code panes, shadcn subtle hover/menu surfaces |
-| `--surface-elevated` | `#ffffff` | Cards, rail tooltips, floating pills |
-| `--border-subtle` | `rgba(82, 70, 70, 0.1)` | Default dividers and card borders |
-| `--border-strong` | `rgba(82, 70, 70, 0.2)` | Emphasized borders, hover/focus edges |
+| Token                       | Value                   | Use                                                         |
+| --------------------------- | ----------------------- | ----------------------------------------------------------- |
+| `--surface-low`, `--accent` | `#f9efe0`               | Inset blocks, code panes, shadcn subtle hover/menu surfaces |
+| `--surface-elevated`        | `#ffffff`               | Cards, rail tooltips, floating pills                        |
+| `--border-subtle`           | `rgba(82, 70, 70, 0.1)` | Default dividers and card borders                           |
+| `--border-strong`           | `rgba(82, 70, 70, 0.2)` | Emphasized borders, hover/focus edges                       |
 
 ### Color rules
 
@@ -38,24 +38,24 @@ Visual rules for the portfolio. Source of truth for tokens: `app/globals.css`. I
 
 ## Typography
 
-| Role | Font | Token |
-| --- | --- | --- |
-| Headings, body, navigation | Inter | `--font-sans` |
+| Role                                      | Font           | Token         |
+| ----------------------------------------- | -------------- | ------------- |
+| Headings, body, navigation                | Inter          | `--font-sans` |
 | Metrics, tech tags, code, section indices | JetBrains Mono | `--font-mono` |
 
 Load both with `next/font/google` in `app/layout.tsx` and expose them as `--font-sans` and `--font-mono`.
 
 ### Fluid scale
 
-| Style | Size | Weight |
-| --- | --- | --- |
-| Display | `clamp(2.5rem, 5.5vw, 4rem)` (40 to 64px) | 700 |
-| H1 | `clamp(2rem, 4vw, 3rem)` (32 to 48px) | 600 |
-| H2 | `clamp(1.5rem, 2.6vw, 2rem)` (24 to 32px) | 600 |
-| H3 | `clamp(1.25rem, 2vw, 1.5rem)` (20 to 24px) | 600 |
-| Large body | `clamp(1.125rem, 1.4vw, 1.25rem)` (18 to 20px) | 400 |
-| Body | `1rem` (16px) | 400 |
-| Code / small | `clamp(0.8125rem, 1vw, 0.875rem)` (13 to 14px) | 400 |
+| Style        | Size                                           | Weight |
+| ------------ | ---------------------------------------------- | ------ |
+| Display      | `clamp(2.5rem, 5.5vw, 4rem)` (40 to 64px)      | 700    |
+| H1           | `clamp(2rem, 4vw, 3rem)` (32 to 48px)          | 600    |
+| H2           | `clamp(1.5rem, 2.6vw, 2rem)` (24 to 32px)      | 600    |
+| H3           | `clamp(1.25rem, 2vw, 1.5rem)` (20 to 24px)     | 600    |
+| Large body   | `clamp(1.125rem, 1.4vw, 1.25rem)` (18 to 20px) | 400    |
+| Body         | `1rem` (16px)                                  | 400    |
+| Code / small | `clamp(0.8125rem, 1vw, 0.875rem)` (13 to 14px) | 400    |
 
 Use the scale as defined. Don't introduce one-off font sizes.
 
@@ -65,11 +65,11 @@ Use the scale as defined. Don't introduce one-off font sizes.
 - **Container:** max width `1200px` (`--container-max`). Gutters: `32px` desktop, `20px` mobile.
 - **Section rhythm:** `clamp(80px, 10vw, 128px)` (`--section-y`) between major sections.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--radius-sm` | 4px | Tags, buttons |
-| `--radius-md` | 8px | Inputs, controls |
-| `--radius-lg` | 12px | Cards, floating containers |
+| Token         | Value | Use                        |
+| ------------- | ----- | -------------------------- |
+| `--radius-sm` | 4px   | Tags, buttons              |
+| `--radius-md` | 8px   | Inputs, controls           |
+| `--radius-lg` | 12px  | Cards, floating containers |
 
 ## Shadows
 

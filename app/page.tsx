@@ -1,7 +1,7 @@
-import { Hero } from "@/features/hero";
 import { About } from "@/features/about";
-import { Skills } from "@/features/skills";
 import { Contact } from "@/features/contact";
+import { Hero } from "@/features/hero";
+import { Skills } from "@/features/skills";
 
 export default function Home() {
   return (

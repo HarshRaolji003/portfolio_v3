@@ -1,3 +1,13 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+
 const ABOUT_PARAGRAPHS = [
   "I'm a Software Developer who enjoys building things from the ground up and understanding what makes them work.",
   "What drives me is the engineering behind a product — designing systems, working through backend logic, exploring architectures, and figuring out how different technologies come together to solve a problem.",
@@ -7,11 +17,58 @@ const ABOUT_PARAGRAPHS = [
 ] as const;
 
 /**
- * Two-column About section with sticky heading on desktop and readable editorial copy.
+ * Two-column About section with sticky heading on desktop and scroll-scrubbed
+ * SplitText word-brightening reveal on the editorial copy.
  */
 export function About() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const paragraphsRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const paragraphsEl = paragraphsRef.current;
+      if (!paragraphsEl) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const paragraphNodes = paragraphsEl.querySelectorAll("p");
+        const split = SplitText.create(paragraphNodes, {
+          type: "words",
+          aria: "auto",
+        });
+
+        const tween = gsap.fromTo(
+          split.words,
+          { opacity: 0.22 },
+          {
+            opacity: 1,
+            stagger: 0.05,
+            ease: "none",
+            scrollTrigger: {
+              trigger: paragraphsEl,
+              start: "top 78%",
+              end: "bottom 60%",
+              scrub: 0.4,
+            },
+          }
+        );
+
+        return () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+          split.revert();
+        };
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
   return (
     <section
+      ref={sectionRef}
       id="about"
       tabIndex={-1}
       aria-labelledby="about-heading"
@@ -32,7 +89,10 @@ export function About() {
 
         <div className="md:col-span-8 lg:col-span-7">
           <div className="max-w-[65ch]">
-            <div className="flex flex-col gap-5 font-sans text-body-lg leading-[1.7] text-text-secondary">
+            <div
+              ref={paragraphsRef}
+              className="flex flex-col gap-5 font-sans text-body-lg leading-[1.7] text-text-secondary"
+            >
               {ABOUT_PARAGRAPHS.map((paragraph, index) => (
                 <p key={index} className="text-pretty">
                   {paragraph}
